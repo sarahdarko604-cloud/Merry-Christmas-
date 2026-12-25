@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Merry Christmas My Friends 🎄</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:Arial,sans-serif}
+body{background:linear-gradient(180deg,#071a12,#14532d,#7f1d1d);color:#fff;min-height:100vh;overflow-x:hidden;text-align:center}
+.lights{display:flex;justify-content:space-around;padding:12px}
+.lights span{width:16px;height:16px;border-radius:50%;animation:blink .7s infinite alternate}
+.lights span:nth-child(odd){background:#facc15;box-shadow:0 0 18px #facc15}
+.lights span:nth-child(even){background:#ef4444;box-shadow:0 0 18px #ef4444}
+@keyframes blink{from{opacity:.3}to{opacity:1}}
+.wrap{max-width:760px;margin:auto;padding:20px}
+.tree{font-size:95px;animation:bounce 1.4s infinite alternate}
+@keyframes bounce{from{transform:translateY(0)}to{transform:translateY(-14px)}}
+h1{font-size:48px;color:#fde68a;text-shadow:0 0 20px #f59e0b}
+h2{margin:12px 0 18px}
+p{font-size:18px;line-height:1.7}
+button{background:#dc2626;color:#fff;border:2px solid #facc15;padding:15px 28px;border-radius:50px;font-size:18px;font-weight:bold;cursor:pointer;margin:22px 5px}
+button:hover{transform:scale(1.05)}
+#main{display:none}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:15px;margin:25px 0}
+.card{background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.35);border-radius:20px;padding:20px}
+.card div{font-size:42px}
+.letter{background:rgba(255,255,255,.95);color:#14532d;border-radius:22px;padding:25px;margin:25px 0}
+.snow{position:fixed;top:-10px;z-index:1;pointer-events:none;animation:fall linear infinite}
+@keyframes fall{to{transform:translateY(110vh) rotate(360deg)}}
+.confetti{position:fixed;top:-10px;width:10px;height:16px;z-index:5;animation:fall 3s linear forwards}
+footer{padding:25px;opacity:.9}
+</style>
+</head>
+<body>
+<div class="lights"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></div>
+
+<div class="wrap">
+  <div id="cover">
+    <div style="font-size:110px">🎁</div>
+    <h1>A Surprise For You</h1>
+    <h2>My Dear Friends</h2>
+    <p>I made something special for you all.<br>Tap the button to open it.</p>
+    <button onclick="openGift()">Open Your Gift 🎄</button>
+  </div>
+
+  <div id="main">
+    <div class="tree">🎄</div>
+    <h1>Merry Christmas!</h1>
+    <h2>To All My Amazing Friends ❤️</h2>
+    <p>Thank you for the laughter, support, memories and friendship this year. You all made my year special.</p>
+
+    <div class="cards">
+      <div class="card"><div>🎅</div><h3>Joy</h3><p>May your hearts be full of happiness.</p></div>
+      <div class="card"><div>⭐</div><h3>Success</h3><p>May you shine in school and in life.</p></div>
+      <div class="card"><div>❤️</div><h3>Good Health</h3><p>May you and your families stay strong.</p></div>
+      <div class="card"><div>🎁</div><h3>Blessings</h3><p>May good things locate you always.</p></div>
+    </div>
+
+    <div class="letter">
+      <h2>💌 A Message For You</h2>
+      <p>My friends, I pray this Christmas brings peace to your homes, smiles to your faces, and new opportunities in the coming year. No matter what happens, we go keep supporting each other.</p>
+      <p><b>Next year go be our year. No dulling!</b> 🎉</p>
+    </div>
+
+    <button onclick="playMusic()">▶ Play Christmas Instrumental 🎶</button>
+    <button onclick="celebrate()">Celebrate 🎉</button>
+    <p id="songText"></p>
+  </div>
+  <footer>Made with ❤️ for my friends</footer>
+</div>
+
+<script>
+function openGift(){
+  document.getElementById("cover").style.display="none";
+  document.getElementById("main").style.display="block";
+  celebrate(); playMusic();
+}
+function celebrate(){
+  const colors=["#facc15","#ef4444","#22c55e","#fff","#38bdf8"];
+  for(let i=0;i<90;i++){
+    let c=document.createElement("div"); c.className="confetti";
+    c.style.left=Math.random()*100+"vw";
+    c.style.background=colors[i%colors.length];
+    c.style.animationDelay=(Math.random()*.5)+"s";
+    document.body.appendChild(c); setTimeout(()=>c.remove(),4000);
+  }
+}
+/* Jingle Bells instrumental with Web Audio */
+let playing=false;
+function playMusic(){
+  if(playing) return; playing=true;
+  document.getElementById("songText").innerText="🎶 Playing Jingle Bells instrumental...";
+  const ctx=new (window.AudioContext||window.webkitAudioContext)();
+  const notes={C:261.6,D:293.7,E:329.6,F:349.2,G:392,A:440,B:493.9,C5:523.3};
+  const song=[
+    ["E",1],["E",1],["E",2],["E",1],["E",1],["E",2],
+    ["E",1],["G",1],["C",1.5],["D",.5],["E",4],
+    ["F",1],["F",1],["F",1.5],["F",.5],["F",1],["E",1],["E",1],["E",.5],["E",.5],
+    ["E",1],["D",1],["D",1],["E",1],["D",2],["G",2]
+  ];
+  let t=ctx.currentTime+.1;
+  song.forEach(([n,len])=>{
+    const o=ctx.createOscillator(), g=ctx.createGain();
+    o.type="triangle"; o.frequency.value=notes[n];
+    g.gain.setValueAtTime(.25,t);
+    g.gain.exponentialRampToValueAtTime(.001,t+len*.42);
+    o.connect(g).connect(ctx.destination);
+    o.start(t); o.stop(t+len*.45); t+=len*.45;
+  });
+  setTimeout(()=>{playing=false;document.getElementById("songText").innerText="🎄 Merry Christmas, my friends!";},(t-ctx.currentTime)*1000);
+}
+for(let i=0;i<90;i++){
+  let s=document.createElement("div"); s.className="snow"; s.innerText="❄";
+  s.style.left=Math.random()*100+"vw";
+  s.style.fontSize=(10+Math.random()*22)+"px";
+  s.style.animationDuration=(3+Math.random()*6)+"s";
+  s.style.opacity=Math.random(); document.body.appendChild(s);
+}
+</script>
+</body>
+</html>
